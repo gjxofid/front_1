@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Bookmark, BookmarkCheck } from "lucide-react";
-import { ShopArt } from "@/components/shop-art";
+import { ShopShelf } from "@/components/shop-art";
 import { Button } from "@/components/ui/button";
 import { getBookmarks, getRating, getShop, toggleBookmark } from "@/lib/data";
 import { useDB } from "@/lib/use-db";
@@ -74,7 +74,7 @@ export function ShopDetail({ id }: { id: string }) {
           </Button>
         </div>
       </header>
-      <ShopArt shop={shop} className="h-20 w-full rounded-md sm:h-24" />
+      <ShopShelf shop={shop} />
 
       {/* 모바일 순서: 소개 → 방문 정보·지도 → 리뷰. 넓은 화면에서는 방문 정보가 오른쪽 열에 붙는다 */}
       <div className="grid gap-10 lg:grid-cols-[1fr_22rem] lg:grid-rows-[auto_1fr]">

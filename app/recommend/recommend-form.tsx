@@ -85,13 +85,12 @@ export function RecommendForm() {
 
         {!result && !error && (
           // 결과가 놓일 자리: 홈의 책 더미를 흐리게 그린 것
-          <div className="flex flex-col gap-1">
-            <div aria-hidden className={`flex flex-col gap-1 border-b-[3px] border-walnut/20 pb-px ${loading ? "motion-safe:animate-pulse" : ""}`}>
-              {["w-full bg-walnut/15", "ml-[5%] w-[90%] bg-moss/15", "ml-[2%] w-[94%] bg-walnut/10"].map((shape) => (
-                <div key={shape} className={`h-10 rounded-[3px] ${shape}`} />
-              ))}
-            </div>
-            <p className="mt-1 text-sm text-muted-foreground">{loading ? "추천을 고르는 중이에요." : "추천 결과가 여기에 놓여요."}</p>
+          <div className={`flex w-[60%] min-w-60 flex-col gap-1 border-b-[3px] border-walnut/35 pb-px ${loading ? "motion-safe:animate-pulse" : ""}`}>
+            <p className="flex h-8 items-center rounded-[3px] bg-walnut/35 px-3 text-sm text-foreground">
+              {loading ? "추천을 고르는 중이에요." : "추천 결과가 여기에 놓여요."}
+            </p>
+            <div aria-hidden className="ml-[6%] h-8 w-[88%] rounded-[3px] bg-moss/35" />
+            <div aria-hidden className="ml-[2%] h-8 w-[94%] rounded-[3px] bg-walnut/25" />
           </div>
         )}
 

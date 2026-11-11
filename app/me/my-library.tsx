@@ -34,8 +34,8 @@ export function MyLibrary() {
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-1">
         <h1>
-          {/* 영문 닉네임이 명조 사이에서 튀지 않게 본문 글꼴로 */}
-          <span className="font-sans font-semibold tracking-[-0.03em]">{user.nickname}</span>님의 서재
+          {/* 영문 닉네임이 한글보다 커 보이지 않게 조금 줄인다 */}
+          <span className="text-[0.88em]">{user.nickname}</span>님의 서재
         </h1>
         <p className="text-muted-foreground">
           {user.email}
@@ -71,8 +71,14 @@ export function MyLibrary() {
             tail={
               <Link
                 href="/shops"
-                className="flex min-h-40 w-full items-center justify-center rounded-md border border-dashed border-input text-muted-foreground hover:border-moss hover:text-moss"
+                className="group flex min-h-12 w-full flex-col items-center justify-center gap-3 rounded-md border border-dashed border-input py-3 text-muted-foreground hover:border-moss hover:text-moss sm:min-h-40"
               >
+                {/* 넓은 화면에서는 선반의 빈 자리처럼 보이게 책 세 권 윤곽을 둔다 */}
+                <span aria-hidden className="hidden items-end gap-1 border-b-2 border-current px-1 sm:flex">
+                  <span className="h-8 w-3 rounded-t-[2px] border border-b-0 border-current" />
+                  <span className="h-10 w-3 rounded-t-[2px] border border-b-0 border-current" />
+                  <span className="h-7 w-3 rounded-t-[2px] border border-b-0 border-current" />
+                </span>
                 서점 더 둘러보기
               </Link>
             }

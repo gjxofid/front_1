@@ -24,20 +24,36 @@ function shelf(id: string): Book[] {
   return books;
 }
 
-/** 서점마다 다른 책등 그림. 사진 대신 쓰는 띠이며, 실제 사진은 Supabase Storage 연결 뒤(4단계) 붙인다.
- *  decorative: 카드처럼 옆에 서점 이름이 이미 있으면 스크린 리더에서 숨긴다 */
-export function ShopArt({ shop, className, decorative }: { shop: Shop; className?: string; decorative?: boolean }) {
+/** 카드 위쪽 색 띠: 서점마다 다른 책등 몇 권. 사진 대신 쓰며, 실제 사진은 Supabase Storage 연결 뒤(4단계) 붙인다.
+ *  카드에는 서점 이름이 바로 옆에 있으므로 스크린 리더에서 숨긴다 */
+export function ShopArt({ shop, className }: { shop: Shop; className?: string }) {
   const color = spineColor(shop.id);
-  // 넓은 띠(상세)는 viewBox를 넓혀 책 높이가 잘리지 않게 한다
-  const width = decorative ? 640 : 1600;
+  const width = 640;
   const books = shelf(shop.id);
   return (
-    <svg viewBox={`0 0 ${width} 80`} preserveAspectRatio="xMinYMax slice" {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": `${shop.name}의 서가를 나타낸 그림` })} className={className}>
+    <svg viewBox={`0 0 ${width} 80`} preserveAspectRatio="xMinYMax slice" aria-hidden className={className}>
       <rect width={width} height="80" fill={color} />
       {books.map((b) => (
         <rect key={b.x} x={b.x} y={76 - b.h} width={b.w} height={b.h} fill={b.fill} opacity={b.o} rx="1" />
       ))}
       <rect y="76" width={width} height="4" fill="#2a1e16" opacity="0.35" />
     </svg>
+  );
+}
+
+/** 상세 페이지용: 색 띠 없이 페이지 바탕 위 선반에 그 서점 색 책 몇 권 (홈의 책 더미와 같은 선반선) */
+export function ShopShelf({ shop }: { shop: Shop }) {
+  const color = spineColor(shop.id);
+  const books = shelf(shop.id);
+  const end = books[books.length - 1];
+  const width = end.x + end.w + 20;
+  return (
+    <div className="w-full max-w-sm border-b-[3px] border-walnut">
+      <svg viewBox={`0 0 ${width} 76`} role="img" aria-label={`${shop.name}의 서가를 나타낸 그림`} className="block h-16 w-auto sm:h-20">
+        {books.map((b, i) => (
+          <rect key={b.x} x={b.x} y={76 - b.h} width={b.w} height={b.h} fill={color} opacity={[1, 0.78, 0.6][i % 3]} rx="1.5" />
+        ))}
+      </svg>
+    </div>
   );
 }

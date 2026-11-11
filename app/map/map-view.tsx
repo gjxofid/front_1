@@ -19,14 +19,14 @@ export function MapView() {
   const selected = shops.find((s) => s.id === selectedId);
 
   return (
-    <div className="grid gap-4 lg:h-[calc(100dvh-13rem)] lg:min-h-[28rem] lg:grid-cols-[17rem_1fr]">
+    <div className="grid gap-4 lg:h-[calc(100dvh-260px)] lg:min-h-[480px] lg:grid-cols-[17rem_1fr]">
       <section aria-labelledby="map-list-title" className="order-2 flex min-h-0 flex-col lg:order-1">
         <h2 id="map-list-title" className="mb-1">
           서점 목록 ({shops.length}곳)
         </h2>
         <p className="mb-3 text-sm text-muted-foreground">이름을 누르면 지도가 그 서점으로 이동해요.</p>
-        {/* 아래쪽을 흐리게 해서 목록이 더 이어진다는 것을 보여 준다 */}
-        <ul className="flex max-h-[60vh] flex-1 flex-col overflow-y-auto pb-6 [mask-image:linear-gradient(to_bottom,black_calc(100%-2.5rem),transparent)] lg:max-h-none">
+                {/* 모바일은 페이지 자체가 스크롤되므로 목록을 다 펼친다. 넓은 화면에서만 지도 높이에 맞춰 안에서 스크롤 */}
+        <ul className="flex flex-col lg:flex-1 lg:overflow-y-auto lg:pb-6 lg:[mask-image:linear-gradient(to_bottom,black_calc(100%-2.5rem),transparent)]">
           {shops.map((s) => (
             <li key={s.id}>
               <button

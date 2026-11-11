@@ -120,6 +120,7 @@
     /* 500: 굵은 체가 없는 시스템 명조(AppleMyungjo 등)에서 가짜 굵게가 생기지 않는 굵기 */
     font-weight: 500;
     font-variant-numeric: lining-nums;
+    word-spacing: -0.12em; /* 명조의 띄어쓰기 폭(약 0.5em)이 넓어 보인다 */
   }
   h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: 1.2; letter-spacing: -0.04em; }
   h2 { font-size: 1.5rem; line-height: 1.35; }
@@ -127,6 +128,7 @@
   /* 굵은 체가 없는 시스템 명조에 가짜 굵게 대신 아주 얇은 외곽선으로 무게를 더한다 */
   h1, h2:not(.font-sans), .font-heading { -webkit-text-stroke: 0.35px currentColor; }
   h1 .font-sans { -webkit-text-stroke: 0; }
+  .font-heading { word-spacing: -0.12em; }
   :focus-visible {
     outline: 2px solid var(--moss);
     outline-offset: 2px;
@@ -157,5 +159,5 @@ html .leaflet-container .leaflet-bar a:focus { background-color: var(--card); co
 
 /* 책 더미: 누르기 전 살짝 빠져나와 고를 수 있다는 것을 보여 준다 */
 .book { transition: transform 160ms ease-out; }
-.book:hover, .book:focus-visible { transform: translateX(6px); }
+.book:hover, .book:focus-visible { transform: translate(4px, -2px); }
 @media (prefers-reduced-motion: reduce) { .book { transition: none; } }

@@ -25,13 +25,17 @@ export function BookPile() {
         <li key={shop.id} className={SHAPES[i % SHAPES.length]}>
           <Link
             href={`/shops/${shop.id}`}
-            className="book flex h-12 items-center justify-between gap-3 rounded-[3px] px-4 text-[#f7f1e4] shadow-[inset_0_-3px_0_rgb(0_0_0_/_0.18),inset_6px_0_0_rgb(255_255_255_/_0.08)]"
+            className="book group flex h-12 items-center justify-between gap-3 rounded-[3px] px-4 text-[#f7f1e4] shadow-[inset_0_-3px_0_rgb(0_0_0_/_0.18),inset_6px_0_0_rgb(255_255_255_/_0.08)]"
             style={{ backgroundColor: COLORS[i % COLORS.length] }}
           >
             <span className="font-heading text-lg font-medium tracking-[-0.03em]">{shop.name}</span>
-            <span className="text-sm opacity-90">
+            {/* 마우스·포커스가 오면 지역 대신 "보러 가기"로 바뀌어 링크라는 것을 알린다 */}
+            <span className="text-sm opacity-90 group-hover:hidden group-focus-visible:hidden">
               {shop.district}
               {shop.hasCafe && ", 카페"}
+            </span>
+            <span aria-hidden className="hidden text-sm font-medium group-hover:inline group-focus-visible:inline">
+              보러 가기
             </span>
           </Link>
         </li>
