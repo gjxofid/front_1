@@ -4,11 +4,11 @@ import { login } from "./helpers";
 const EVIL = ["//evil.com", "/\\evil.com", "https://evil.com", "javascript:alert(1)", "/%2F%2Fevil.com", "\\\\evil.com", "/\t/evil.com"];
 
 for (const next of EVIL) {
-  test(`login rejects external next=${JSON.stringify(next)}`, async ({ page }) => {
+  test(`login rejects external next=${JSON.stringify(next)}`, async ({ page, baseURL }) => {
     await login(page, "safe@example.com", next);
     await page.waitForURL((u) => !u.pathname.startsWith("/login"));
     const url = new URL(page.url());
-    expect(url.host).toBe("localhost:3100");
+    expect(url.host).toBe(new URL(baseURL!).host);
   });
 }
 
