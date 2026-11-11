@@ -41,16 +41,26 @@ export function RecommendForm() {
   };
 
   return (
-    <div className="flex max-w-prose flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <form onSubmit={submit} noValidate className="flex flex-col gap-3 rounded-md border border-border bg-card p-4">
         <Label htmlFor="mood">오늘의 기분이나 취향</Label>
         <Textarea id="mood" value={mood} onChange={(e) => setMood(e.target.value)} maxLength={500} rows={3} />
-        <div role="group" className="flex flex-wrap gap-2" aria-label="예시 문장">
-          {EXAMPLES.map((ex) => (
-            <Button key={ex} type="button" variant="secondary" size="sm" className="h-9 whitespace-normal" onClick={() => setMood(ex)}>
-              {ex}
-            </Button>
-          ))}
+        <div role="group" aria-labelledby="examples-label" className="flex flex-col gap-2">
+          <p id="examples-label" className="text-sm text-muted-foreground">
+            이렇게 적어 보세요 (누르면 입력돼요)
+          </p>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {EXAMPLES.map((ex) => (
+              <button
+                key={ex}
+                type="button"
+                onClick={() => setMood(ex)}
+                className="rounded-md border border-input bg-background px-3 py-2 text-left text-sm hover:border-moss hover:bg-secondary"
+              >
+                {ex}
+              </button>
+            ))}
+          </div>
         </div>
         <Button type="submit" className="h-11 self-start px-4" disabled={loading}>
           {loading ? "추천을 고르는 중…" : "추천 받기"}
@@ -75,7 +85,7 @@ export function RecommendForm() {
         {result && (
           <div className="flex flex-col gap-6">
             <section aria-labelledby="rec-books">
-              <h2 id="rec-books" className="mb-3 text-2xl font-semibold">
+              <h2 id="rec-books" className="mb-3">
                 어울리는 책
               </h2>
               <ul className="flex flex-col gap-3">
@@ -90,7 +100,7 @@ export function RecommendForm() {
               </ul>
             </section>
             <section aria-labelledby="rec-shops">
-              <h2 id="rec-shops" className="mb-3 text-2xl font-semibold">
+              <h2 id="rec-shops" className="mb-3">
                 가 볼 만한 서점
               </h2>
               <ul className="flex flex-col gap-3">

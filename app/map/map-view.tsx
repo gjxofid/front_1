@@ -20,7 +20,7 @@ export function MapView() {
   return (
     <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
       <section aria-labelledby="map-list-title" className="order-2 lg:order-1">
-        <h2 id="map-list-title" className="mb-2 text-xl font-semibold">
+        <h2 id="map-list-title" className="mb-2">
           서점 목록 ({shops.length}곳)
         </h2>
         <p className="mb-3 text-sm text-muted-foreground">이름을 누르면 지도가 그 서점으로 이동해요.</p>

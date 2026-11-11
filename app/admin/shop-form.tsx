@@ -58,7 +58,7 @@ export function ShopForm({ shop, onDone }: { shop?: Shop; onDone: (message: stri
 
   return (
     <section aria-labelledby="shop-form-title" className="flex flex-col gap-4">
-      <h2 id="shop-form-title" ref={heading} tabIndex={-1} className="text-2xl font-semibold">
+      <h2 id="shop-form-title" ref={heading} tabIndex={-1}>
         {shop ? `${shop.name} 수정` : "서점 등록"}
       </h2>
       <form onSubmit={submit} noValidate className="grid max-w-3xl gap-4 rounded-md border border-border bg-card p-4 sm:grid-cols-2">

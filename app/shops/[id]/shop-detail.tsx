@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Bookmark, BookmarkCheck } from "lucide-react";
 import { ShopArt } from "@/components/shop-art";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getBookmarks, getRating, getShop, toggleBookmark } from "@/lib/data";
 import { useDB } from "@/lib/use-db";
@@ -28,7 +27,7 @@ export function ShopDetail({ id }: { id: string }) {
       <div className="flex flex-col gap-4">
         <title>서점을 찾을 수 없어요 | 책방지도</title>
         <meta name="robots" content="noindex" />
-        <h1 className="text-3xl font-bold">서점을 찾을 수 없어요</h1>
+        <h1>서점을 찾을 수 없어요</h1>
         <p>주소가 바뀌었거나 목록에서 내려간 서점이에요.</p>
         <Link href="/shops" className="text-moss underline underline-offset-4">
           서점 목록으로 가기
@@ -47,47 +46,51 @@ export function ShopDetail({ id }: { id: string }) {
   };
 
   return (
-    <article className="flex flex-col gap-8">
+    <article className="flex flex-col gap-6">
       <title>{`${shop.name} | 책방지도`}</title>
-      <div className="grid gap-6 md:grid-cols-[3fr_2fr]">
-        <ShopArt shop={shop} className="w-full rounded-md" />
-        <div className="flex flex-col gap-3">
-          <p className="text-sm text-muted-foreground">
-            <Link href="/shops" className="underline underline-offset-4">
-              서점 찾기
-            </Link>{" "}
-            / {shop.district}
+      <p className="text-sm text-muted-foreground">
+        <Link href="/shops" className="underline underline-offset-4">
+          서점 찾기
+        </Link>{" "}
+        / {shop.district}
+      </p>
+      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+        <div className="flex flex-col gap-1">
+          <h1>{shop.name}</h1>
+          <p className="text-muted-foreground">
+            {shop.district}
+            {shop.hasCafe && ", 카페 있음"}
+            {", "}
+            {rating.count > 0 ? `별점 ${rating.avg.toFixed(1)} (리뷰 ${rating.count}개)` : "아직 리뷰 없음"}
           </p>
-          <h1 className="text-4xl font-bold">{shop.name}</h1>
-          <p>
-            {rating.count > 0 ? `별점 ${rating.avg.toFixed(1)} (리뷰 ${rating.count}개)` : "아직 리뷰가 없어요"}
-          </p>
-          <ul className="flex flex-wrap gap-1.5" aria-label="분위기">
-            {shop.moodTags.map((t) => (
-              <li key={t}>
-                <Badge variant="secondary">{t}</Badge>
-              </li>
-            ))}
-          </ul>
-          <div className="flex items-center gap-3">
-            <Button onClick={onBookmark} variant={saved ? "outline" : "default"} className="h-11 px-4" aria-pressed={saved}>
-              {saved ? <BookmarkCheck aria-hidden /> : <Bookmark aria-hidden />}
-              {saved ? "저장됨" : "저장하기"}
-            </Button>
-            <p role="status" className="text-sm text-muted-foreground">
-              {status}
-            </p>
-          </div>
         </div>
-      </div>
+        <div className="flex items-center gap-3">
+          <p role="status" className="text-sm text-muted-foreground">
+            {status}
+          </p>
+          <Button onClick={onBookmark} variant={saved ? "outline" : "default"} className="h-11 px-4" aria-pressed={saved}>
+            {saved ? <BookmarkCheck aria-hidden /> : <Bookmark aria-hidden />}
+            {saved ? "저장됨" : "저장하기"}
+          </Button>
+        </div>
+      </header>
+      <ShopArt shop={shop} className="h-20 w-full rounded-md sm:h-24" />
 
-      <div className="grid gap-8 md:grid-cols-[3fr_2fr]">
-        <section aria-labelledby="about-title" className="flex max-w-prose flex-col gap-3">
-          <h2 id="about-title" className="text-2xl font-semibold">
-            서점 소개
-          </h2>
-          <p>{shop.description}</p>
-          <dl className="grid grid-cols-[5rem_1fr] gap-y-2">
+      <div className="grid gap-10 lg:grid-cols-[1fr_22rem]">
+        <div className="flex min-w-0 flex-col gap-10">
+          <section aria-labelledby="about-title" className="flex max-w-prose flex-col gap-3">
+            <h2 id="about-title">서점 소개</h2>
+            <p className="text-[17px]">{shop.description}</p>
+            <p className="text-moss">
+              <span className="sr-only">분위기: </span>
+              {shop.moodTags.map((t) => `#${t.replace(/ /g, "")}`).join(" ")}
+            </p>
+          </section>
+          <Reviews shopId={shop.id} />
+        </div>
+
+        <aside aria-label="방문 정보" className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
+          <dl className="grid grid-cols-[4.5rem_1fr] gap-y-2 rounded-md border border-border bg-card p-4">
             <dt className="text-muted-foreground">영업시간</dt>
             <dd>{shop.hours}</dd>
             <dt className="text-muted-foreground">주소</dt>
@@ -95,18 +98,16 @@ export function ShopDetail({ id }: { id: string }) {
             <dt className="text-muted-foreground">카페</dt>
             <dd>{shop.hasCafe ? "있음" : "없음"}</dd>
           </dl>
-        </section>
-        <section aria-labelledby="location-title" className="flex flex-col gap-3">
-          <h2 id="location-title" className="text-2xl font-semibold">
-            위치
-          </h2>
-          <div className="h-64 overflow-hidden rounded-md border border-border">
-            <LeafletMap shops={[shop]} selected={shop} onSelect={() => {}} />
-          </div>
-        </section>
+          <section aria-labelledby="location-title" className="flex flex-col gap-2">
+            <h2 id="location-title" className="sr-only">
+              위치
+            </h2>
+            <div className="h-64 overflow-hidden rounded-md border border-border">
+              <LeafletMap shops={[shop]} initial={shop} onSelect={() => {}} />
+            </div>
+          </section>
+        </aside>
       </div>
-
-      <Reviews shopId={shop.id} />
     </article>
   );
 }

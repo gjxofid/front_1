@@ -107,7 +107,12 @@
     font-family: var(--font-heading);
     color: var(--walnut);
     text-wrap: balance;
+    letter-spacing: -0.02em; /* 명조 한글은 기본 자간이 넓어 보인다 */
+    font-weight: 700;
   }
+  h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: 1.2; letter-spacing: -0.035em; }
+  h2 { font-size: 1.5rem; line-height: 1.35; }
+  h3 { font-size: 1.25rem; line-height: 1.4; }
   :focus-visible {
     outline: 2px solid var(--moss);
     outline-offset: 2px;
@@ -118,19 +123,21 @@
   }
 }
 
-/* 책등: 마우스·포커스가 오면 서가에서 살짝 빠져나온다 */
-.spine {
-  writing-mode: vertical-rl;
-  transition: transform 180ms ease-out;
-}
-.spine:hover,
-.spine:focus-visible {
-  transform: translateY(-10px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .spine { transition: none; }
+/* Leaflet: 사이트 색에 맞추고, 다크 모드에서는 지도를 어둡게 눌러 눈부심을 줄인다.
+   leaflet.css가 나중에 로드되므로 .leaflet-container로 우선순위를 올린다 */
+.leaflet-container { font: inherit; background: var(--muted); }
+.leaflet-container a { color: var(--moss); }
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip { background: var(--card); color: var(--card-foreground); box-shadow: 0 2px 8px rgb(42 30 22 / 0.25); }
+.leaflet-container .leaflet-popup-content { margin: 12px 16px; line-height: 1.6; }
+.leaflet-container .leaflet-popup-close-button { color: var(--muted-foreground); }
+.leaflet-container .leaflet-control-attribution { background: color-mix(in oklab, var(--card) 85%, transparent); color: var(--muted-foreground); }
+.leaflet-container .leaflet-bar a { background: var(--card); color: var(--foreground); border-color: var(--border); }
+@media (prefers-color-scheme: dark) {
+  .leaflet-tile-pane { filter: brightness(0.72) saturate(0.6) contrast(1.05); }
 }
 
-/* Leaflet 팝업을 사이트 글꼴·색에 맞춤 */
-.leaflet-container { font: inherit; }
-.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--card-foreground); }
+/* 책 더미: 누르기 전 살짝 빠져나와 고를 수 있다는 것을 보여 준다 */
+.book { transition: transform 160ms ease-out; }
+.book:hover, .book:focus-visible { transform: translateX(6px); }
+@media (prefers-reduced-motion: reduce) { .book { transition: none; } }

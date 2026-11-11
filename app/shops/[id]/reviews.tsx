@@ -38,7 +38,7 @@ export function Reviews({ shopId }: { shopId: string }) {
 
   return (
     <section aria-labelledby="reviews-title" className="flex max-w-prose flex-col gap-4">
-      <h2 id="reviews-title" ref={heading} tabIndex={-1} className="text-2xl font-semibold">
+      <h2 id="reviews-title" ref={heading} tabIndex={-1}>
         리뷰 {reviews.length}개
       </h2>
 

@@ -18,7 +18,7 @@ export function AdminPanel() {
   if (user?.role !== "admin") {
     return (
       <div className="flex flex-col gap-4">
-        <h1 className="text-4xl font-bold">관리</h1>
+        <h1>관리</h1>
         <p>관리자만 볼 수 있는 화면이에요. {user ? "지금 계정에는 관리자 권한이 없어요." : "관리자 계정으로 로그인해 주세요."}</p>
         <Link href="/login?next=/admin" className="self-start text-moss underline underline-offset-4">
           관리자 계정으로 로그인
@@ -32,7 +32,7 @@ export function AdminPanel() {
 
   return (
     <div className="flex flex-col gap-10">
-      <h1 ref={heading} tabIndex={-1} className="text-4xl font-bold">
+      <h1 ref={heading} tabIndex={-1}>
         관리
       </h1>
       <p role="status" className="text-moss">
@@ -51,7 +51,7 @@ export function AdminPanel() {
       ) : (
         <section aria-labelledby="shops-admin-title" className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="shops-admin-title" className="text-2xl font-semibold">
+            <h2 id="shops-admin-title">
               서점 {shops.length}곳
             </h2>
             <Button className="h-10" onClick={() => setEditing("new")}>
@@ -102,7 +102,7 @@ export function AdminPanel() {
       )}
 
       <section aria-labelledby="reviews-admin-title" className="flex flex-col gap-4">
-        <h2 id="reviews-admin-title" className="text-2xl font-semibold">
+        <h2 id="reviews-admin-title">
           리뷰 {reviews.length}개
         </h2>
         <ul className="flex flex-col divide-y divide-border">

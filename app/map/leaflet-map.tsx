@@ -27,10 +27,19 @@ function FlyTo({ shop, markers }: { shop?: Shop; markers: Map<string, L.Marker> 
   return null;
 }
 
-export default function LeafletMap({ shops, selected, onSelect }: { shops: Shop[]; selected?: Shop; onSelect: (id: string) => void }) {
+type Props = {
+  shops: Shop[];
+  /** 고르면 그 서점으로 날아가 팝업을 연다 */
+  selected?: Shop;
+  /** 처음부터 이 서점을 가운데 두고 확대해서 연다 (팝업은 열지 않음) */
+  initial?: Shop;
+  onSelect: (id: string) => void;
+};
+
+export default function LeafletMap({ shops, selected, initial, onSelect }: Props) {
   const [markers] = useState(() => new Map<string, L.Marker>());
   return (
-    <MapContainer center={[37.555, 126.98]} zoom={11} scrollWheelZoom={false} className="h-full w-full">
+    <MapContainer center={initial ? [initial.lat, initial.lng] : [37.555, 126.98]} zoom={initial ? 15 : 11} scrollWheelZoom={false} className="h-full w-full">
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -48,8 +57,8 @@ export default function LeafletMap({ shops, selected, onSelect }: { shops: Shop[
           }}
           eventHandlers={{ click: () => onSelect(s.id) }}
         >
-          <Popup>
-            <strong className="font-heading text-base">{s.name}</strong>
+          <Popup autoPanPadding={[24, 24]}>
+            <strong className="font-heading text-base text-walnut">{s.name}</strong>
             <br />
             {s.district}
             {s.hasCafe && ", 카페 있음"}

@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useRef } from "react";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { ShopGrid } from "@/components/shop-grid";
-import { Button } from "@/components/ui/button";
 import { deleteReview, getBookmarks, getReviews, getShop, getUser, logout } from "@/lib/data";
 import { useDB } from "@/lib/use-db";
 import { stars } from "@/app/shops/[id]/reviews";
@@ -19,7 +18,7 @@ export function MyLibrary() {
   if (!user) {
     return (
       <div className="flex flex-col gap-4">
-        <h1 className="text-4xl font-bold">내 서재</h1>
+        <h1>내 서재</h1>
         <p>저장한 서점과 내가 쓴 리뷰를 보려면 로그인해 주세요.</p>
         <Link href="/login?next=/me" className="self-start text-moss underline underline-offset-4">
           로그인하러 가기
@@ -33,25 +32,26 @@ export function MyLibrary() {
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-4xl font-bold">{user.nickname}님의 서재</h1>
-          <p className="text-muted-foreground">{user.email}</p>
-        </div>
-        <Button
-          variant="outline"
-          className="h-10"
-          onClick={() => {
-            logout();
-            router.push("/");
-          }}
-        >
-          로그아웃
-        </Button>
+      <div className="flex flex-col gap-1">
+        <h1>{user.nickname}님의 서재</h1>
+        <p className="text-muted-foreground">
+          {user.email}
+          <span aria-hidden> </span>
+          <button
+            type="button"
+            className="ml-2 text-sm underline underline-offset-4 hover:text-foreground"
+            onClick={() => {
+              logout();
+              router.push("/");
+            }}
+          >
+            로그아웃
+          </button>
+        </p>
       </div>
 
       <section aria-labelledby="saved-title" className="flex flex-col gap-4">
-        <h2 id="saved-title" className="text-2xl font-semibold">
+        <h2 id="saved-title">
           저장한 서점 {bookmarks.length}곳
         </h2>
         {bookmarks.length === 0 ? (
@@ -68,7 +68,7 @@ export function MyLibrary() {
       </section>
 
       <section aria-labelledby="my-reviews-title" className="flex max-w-prose flex-col gap-4">
-        <h2 id="my-reviews-title" ref={reviewsHeading} tabIndex={-1} className="text-2xl font-semibold">
+        <h2 id="my-reviews-title" ref={reviewsHeading} tabIndex={-1}>
           내가 쓴 리뷰 {myReviews.length}개
         </h2>
         {myReviews.length === 0 ? (

@@ -35,8 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
           {children}
         </main>
-        <footer className="border-t border-border px-4 py-6 text-sm text-muted-foreground">
-          <div className="mx-auto max-w-6xl">
+        <footer className="mt-16 border-t border-border py-6 text-sm text-muted-foreground">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
             책방지도에 실린 서점은 모두 예시로 지어낸 곳입니다.{" "}
             <Link href="/about" className="underline underline-offset-4">사이트 소개</Link>
           </div>
