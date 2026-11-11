@@ -13,7 +13,7 @@
   --color-walnut: var(--walnut);
   --color-moss: var(--moss);
   --color-oxblood: #6b2e2a;
-  --color-ochre: #8c6a3f;
+  --color-ochre: #7d5e37;
   --color-slate-moss: #3e4a3a;
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -58,7 +58,7 @@
   --accent-foreground: #2a1e16;
   --destructive: #9b2c22;
   --border: #cdbfa6;
-  --input: #b8a88c;
+  --input: #857354;
   --ring: #2e5a43;
   --radius: 0.375rem;
   --walnut: #5b3a24;
@@ -83,7 +83,7 @@
     --accent-foreground: #ede3cf;
     --destructive: #e88a7d;
     --border: #3b3128;
-    --input: #55473a;
+    --input: #85735f;
     --ring: #86b79a;
     --walnut: #c9a27e;
     --moss: #86b79a;

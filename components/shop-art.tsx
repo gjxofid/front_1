@@ -19,7 +19,7 @@ export function ShopArt({ shop, className }: { shop: Shop; className?: string })
             y={(row ? 160 : 108) - h}
             width="16"
             height={h}
-            fill={i % 3 === 0 ? color : i % 3 === 1 ? "#8c6a3f" : "#2a1e16"}
+            fill={i % 3 === 0 ? color : i % 3 === 1 ? "#7d5e37" : "#2a1e16"}
             opacity={0.85}
           />
         )),

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useRef } from "react";
+import { ConfirmDelete } from "@/components/confirm-delete";
 import { ShopGrid } from "@/components/shop-grid";
 import { Button } from "@/components/ui/button";
 import { deleteReview, getBookmarks, getReviews, getShop, getUser, logout } from "@/lib/data";
@@ -12,6 +14,7 @@ export function MyLibrary() {
   const router = useRouter();
   const db = useDB();
   const user = getUser(db);
+  const reviewsHeading = useRef<HTMLHeadingElement>(null);
 
   if (!user) {
     return (
@@ -65,7 +68,7 @@ export function MyLibrary() {
       </section>
 
       <section aria-labelledby="my-reviews-title" className="flex max-w-prose flex-col gap-4">
-        <h2 id="my-reviews-title" className="text-2xl font-semibold">
+        <h2 id="my-reviews-title" ref={reviewsHeading} tabIndex={-1} className="text-2xl font-semibold">
           내가 쓴 리뷰 {myReviews.length}개
         </h2>
         {myReviews.length === 0 ? (
@@ -85,9 +88,13 @@ export function MyLibrary() {
                   <span className="text-sm text-muted-foreground">{r.createdAt}</span>
                 </p>
                 <p className="mt-1">{r.body}</p>
-                <Button variant="ghost" size="sm" className="mt-1 text-destructive" onClick={() => deleteReview(r.id)}>
-                  삭제
-                </Button>
+                <ConfirmDelete
+                  focusAfter={reviewsHeading}
+                  label={`${getShop(r.shopId, db)?.name ?? "삭제된 서점"} 리뷰 삭제`}
+                  title="이 리뷰를 삭제할까요?"
+                  description="삭제한 리뷰는 되돌릴 수 없어요."
+                  onConfirm={() => deleteReview(r.id)}
+                />
               </li>
             ))}
           </ul>

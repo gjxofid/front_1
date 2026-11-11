@@ -45,7 +45,7 @@ export function RecommendForm() {
       <form onSubmit={submit} noValidate className="flex flex-col gap-3 rounded-md border border-border bg-card p-4">
         <Label htmlFor="mood">오늘의 기분이나 취향</Label>
         <Textarea id="mood" value={mood} onChange={(e) => setMood(e.target.value)} maxLength={500} rows={3} />
-        <div className="flex flex-wrap gap-2" aria-label="예시 문장">
+        <div role="group" className="flex flex-wrap gap-2" aria-label="예시 문장">
           {EXAMPLES.map((ex) => (
             <Button key={ex} type="button" variant="secondary" size="sm" className="h-9 whitespace-normal" onClick={() => setMood(ex)}>
               {ex}

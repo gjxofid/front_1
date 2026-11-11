@@ -3,8 +3,8 @@ import { z } from "zod";
 import { getShops } from "@/lib/data";
 
 const schema = z.object({
-  books: z.array(z.object({ title: z.string(), author: z.string(), reason: z.string() })).max(3),
-  shops: z.array(z.object({ id: z.string(), reason: z.string() })).max(3),
+  books: z.array(z.object({ title: z.string().max(100), author: z.string().max(100), reason: z.string().max(300) })).max(3),
+  shops: z.array(z.object({ id: z.string().max(60), reason: z.string().max(300) })).max(3),
 });
 export type Recommendation = z.infer<typeof schema>;
 
@@ -47,6 +47,7 @@ export async function POST(req: Request) {
     const { output } = await generateText({
       model: process.env.AI_GATEWAY_MODEL ?? "anthropic/claude-haiku-5.5",
       output: Output.object({ schema }),
+      maxOutputTokens: 1200,
       system:
         "너는 동네 서점 큐레이터다. 사용자의 기분과 취향에 맞는 실제로 출간된 책 3권과, 아래 목록에 있는 서점 중 2~3곳을 한국어로 추천한다. " +
         "서점 id는 목록에 있는 것만 쓴다. 추천 이유는 한두 문장으로 짧게 쓴다.\n\n서점 목록 (id | 이름 | 지역 | 분위기 | 소개):\n" +

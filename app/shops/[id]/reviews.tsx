@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { ConfirmDelete } from "@/components/confirm-delete";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,6 +19,7 @@ export function Reviews({ shopId }: { shopId: string }) {
   const [body, setBody] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,7 +38,7 @@ export function Reviews({ shopId }: { shopId: string }) {
 
   return (
     <section aria-labelledby="reviews-title" className="flex max-w-prose flex-col gap-4">
-      <h2 id="reviews-title" className="text-2xl font-semibold">
+      <h2 id="reviews-title" ref={heading} tabIndex={-1} className="text-2xl font-semibold">
         리뷰 {reviews.length}개
       </h2>
 
@@ -104,15 +106,13 @@ export function Reviews({ shopId }: { shopId: string }) {
               </p>
               <p className="mt-1">{r.body}</p>
               {user && (user.role === "admin" || user.email === r.userEmail) && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="mt-1 h-9 text-destructive"
-                  aria-label={`${r.nickname}님 리뷰 삭제`}
-                  onClick={() => deleteReview(r.id)}
-                >
-                  삭제
-                </Button>
+                <ConfirmDelete
+                  focusAfter={heading}
+                  label={`${r.nickname}님 리뷰 삭제`}
+                  title="이 리뷰를 삭제할까요?"
+                  description="삭제한 리뷰는 되돌릴 수 없어요."
+                  onConfirm={() => deleteReview(r.id)}
+                />
               )}
             </li>
           ))}

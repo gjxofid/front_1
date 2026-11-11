@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,6 +25,9 @@ const EMPTY: Shop = {
 export function ShopForm({ shop, onDone }: { shop?: Shop; onDone: (message: string) => void }) {
   const [form, setForm] = useState<Shop>(shop ?? EMPTY);
   const [error, setError] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
+  // 눌렀던 버튼이 사라지므로 폼 제목으로 포커스를 옮긴다
+  useEffect(() => heading.current?.focus(), []);
   const set = <K extends keyof Shop>(key: K, value: Shop[K]) => setForm({ ...form, [key]: value });
 
   const submit = (e: React.FormEvent) => {
@@ -55,7 +58,7 @@ export function ShopForm({ shop, onDone }: { shop?: Shop; onDone: (message: stri
 
   return (
     <section aria-labelledby="shop-form-title" className="flex flex-col gap-4">
-      <h2 id="shop-form-title" className="text-2xl font-semibold">
+      <h2 id="shop-form-title" ref={heading} tabIndex={-1} className="text-2xl font-semibold">
         {shop ? `${shop.name} 수정` : "서점 등록"}
       </h2>
       <form onSubmit={submit} noValidate className="grid max-w-3xl gap-4 rounded-md border border-border bg-card p-4 sm:grid-cols-2">

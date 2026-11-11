@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ConfirmDelete } from "@/components/confirm-delete";
 import { Button } from "@/components/ui/button";
 import { deleteReview, deleteShop, getReviews, getShop, getShops, getUser, type Shop } from "@/lib/data";
@@ -13,6 +13,7 @@ export function AdminPanel() {
   const user = getUser(db);
   const [editing, setEditing] = useState<Shop | "new" | null>(null);
   const [status, setStatus] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
 
   if (user?.role !== "admin") {
     return (
@@ -31,7 +32,9 @@ export function AdminPanel() {
 
   return (
     <div className="flex flex-col gap-10">
-      <h1 className="text-4xl font-bold">관리</h1>
+      <h1 ref={heading} tabIndex={-1} className="text-4xl font-bold">
+        관리
+      </h1>
       <p role="status" className="text-moss">
         {status}
       </p>
@@ -42,6 +45,7 @@ export function AdminPanel() {
           onDone={(msg) => {
             setEditing(null);
             setStatus(msg);
+            heading.current?.focus();
           }}
         />
       ) : (
@@ -79,6 +83,7 @@ export function AdminPanel() {
                         수정
                       </Button>
                       <ConfirmDelete
+                        focusAfter={heading}
                         label={`${s.name} 삭제`}
                         title={`${s.name}을(를) 삭제할까요?`}
                         description="이 서점에 달린 리뷰도 함께 지워지고 되돌릴 수 없어요."
@@ -110,6 +115,7 @@ export function AdminPanel() {
                 <p>{r.body}</p>
               </div>
               <ConfirmDelete
+                focusAfter={heading}
                 label={`${r.nickname}님 리뷰 삭제`}
                 title="이 리뷰를 삭제할까요?"
                 description="삭제한 리뷰는 되돌릴 수 없어요."

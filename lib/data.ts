@@ -147,5 +147,6 @@ export function deleteShop(id: string) {
     ...db,
     shops: db.shops.filter((s) => s.id !== id),
     reviews: db.reviews.filter((r) => r.shopId !== id),
+    bookmarks: Object.fromEntries(Object.entries(db.bookmarks).map(([email, ids]) => [email, ids.filter((x) => x !== id)])),
   });
 }

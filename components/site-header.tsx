@@ -26,7 +26,7 @@ export function SiteHeader() {
   ];
 
   return (
-    <header className="border-b border-border">
+    <header className="relative border-b border-border">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link href="/" className="font-heading text-2xl font-bold text-walnut" onClick={() => setOpen(false)}>
           책방지도
@@ -42,7 +42,7 @@ export function SiteHeader() {
           {open ? <X aria-hidden /> : <Menu aria-hidden />}
         </button>
         <nav id="site-nav" aria-label="주 메뉴" className={cn("md:block", open ? "block" : "hidden")}>
-          <ul className="absolute inset-x-0 top-[61px] z-[1100] flex flex-col border-b border-border bg-background px-4 pb-4 md:static md:flex-row md:gap-1 md:border-0 md:p-0">
+          <ul className="absolute inset-x-0 top-full z-[1100] flex flex-col border-b border-border bg-background px-4 pb-4 md:static md:flex-row md:gap-1 md:border-0 md:p-0">
             {links.map((l) => {
               const active = pathname === l.href || pathname.startsWith(l.href + "/");
               return (
