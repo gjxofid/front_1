@@ -33,7 +33,10 @@ export function MyLibrary() {
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-1">
-        <h1>{user.nickname}님의 서재</h1>
+        <h1>
+          {/* 영문 닉네임이 명조 사이에서 튀지 않게 본문 글꼴로 */}
+          <span className="font-sans font-semibold tracking-[-0.03em]">{user.nickname}</span>님의 서재
+        </h1>
         <p className="text-muted-foreground">
           {user.email}
           <span aria-hidden> </span>
@@ -63,7 +66,17 @@ export function MyLibrary() {
             에서 마음에 드는 곳을 저장해 보세요.
           </p>
         ) : (
-          <ShopGrid ids={bookmarks} />
+          <ShopGrid
+            ids={bookmarks}
+            tail={
+              <Link
+                href="/shops"
+                className="flex min-h-40 w-full items-center justify-center rounded-md border border-dashed border-input text-muted-foreground hover:border-moss hover:text-moss"
+              >
+                서점 더 둘러보기
+              </Link>
+            }
+          />
         )}
       </section>
 

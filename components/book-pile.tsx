@@ -25,7 +25,7 @@ export function BookPile() {
         <li key={shop.id} className={SHAPES[i % SHAPES.length]}>
           <Link
             href={`/shops/${shop.id}`}
-            className="book flex h-14 items-center justify-between gap-3 rounded-[3px] px-4 text-[#f7f1e4] shadow-[inset_0_-3px_0_rgb(0_0_0_/_0.18),inset_6px_0_0_rgb(255_255_255_/_0.08)]"
+            className="book flex h-12 items-center justify-between gap-3 rounded-[3px] px-4 text-[#f7f1e4] shadow-[inset_0_-3px_0_rgb(0_0_0_/_0.18),inset_6px_0_0_rgb(255_255_255_/_0.08)]"
             style={{ backgroundColor: COLORS[i % COLORS.length] }}
           >
             <span className="font-heading text-lg font-medium tracking-[-0.03em]">{shop.name}</span>

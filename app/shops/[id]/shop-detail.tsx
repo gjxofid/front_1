@@ -54,7 +54,7 @@ export function ShopDetail({ id }: { id: string }) {
         </Link>{" "}
         / {shop.district}
       </p>
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+      <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
         <div className="flex flex-col gap-1">
           <h1>{shop.name}</h1>
           <p className="text-muted-foreground">
@@ -64,7 +64,7 @@ export function ShopDetail({ id }: { id: string }) {
             {rating.count > 0 ? `별점 ${rating.avg.toFixed(1)} (리뷰 ${rating.count}개)` : "아직 리뷰 없음"}
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 sm:pt-2">
           <p role="status" className="text-sm text-muted-foreground">
             {status}
           </p>

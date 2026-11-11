@@ -55,7 +55,7 @@ export function RecommendForm() {
                 <button
                   type="button"
                   onClick={() => setMood(ex)}
-                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-left text-sm hover:border-moss hover:bg-secondary"
+                  className="w-full rounded-md border border-border bg-transparent px-3 py-2 text-left text-sm hover:border-moss hover:bg-secondary"
                 >
                   {ex}
                 </button>
@@ -84,11 +84,13 @@ export function RecommendForm() {
         ) : null}
 
         {!result && !error && (
-          // 결과가 놓일 자리: 아직 비어 있는 책 세 권
-          <div className="flex flex-col gap-1.5" aria-hidden={!loading}>
-            {["w-full", "ml-[5%] w-[90%]", "ml-[2%] w-[94%]"].map((shape) => (
-              <div key={shape} className={`h-11 rounded-[3px] border border-dashed border-input ${shape} ${loading ? "motion-safe:animate-pulse bg-secondary" : ""}`} />
-            ))}
+          // 결과가 놓일 자리: 홈의 책 더미를 흐리게 그린 것
+          <div className="flex flex-col gap-1">
+            <div aria-hidden className={`flex flex-col gap-1 border-b-[3px] border-walnut/20 pb-px ${loading ? "motion-safe:animate-pulse" : ""}`}>
+              {["w-full bg-walnut/15", "ml-[5%] w-[90%] bg-moss/15", "ml-[2%] w-[94%] bg-walnut/10"].map((shape) => (
+                <div key={shape} className={`h-10 rounded-[3px] ${shape}`} />
+              ))}
+            </div>
             <p className="mt-1 text-sm text-muted-foreground">{loading ? "추천을 고르는 중이에요." : "추천 결과가 여기에 놓여요."}</p>
           </div>
         )}

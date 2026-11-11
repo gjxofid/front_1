@@ -9,7 +9,7 @@ export function ShopCard({ shop, rating }: { shop: Shop; rating: { avg: number; 
       <ShopArt shop={shop} decorative className="h-16 w-full sm:h-20" />
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         <div className="flex items-baseline justify-between gap-3">
-          <h3>
+          <h3 className="font-sans text-lg font-semibold tracking-[-0.01em]">
             <Link href={`/shops/${shop.id}`} className="after:absolute after:inset-0 hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-moss">
               {shop.name}
             </Link>

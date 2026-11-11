@@ -9,22 +9,8 @@ function random(id: string) {
 
 type Book = { x: number; w: number; h: number; fill: string; o: number };
 
-/** 상세 페이지용: 띠 전체를 채운 책등 한 줄 */
-function fullShelf(id: string): Book[] {
-  const rand = random(id);
-  const tones = ["#f7f1e4", "#e4d9c3", "#2a1e16"];
-  const books: Book[] = [];
-  for (let x = 12; x < 628; ) {
-    const w = 9 + Math.round(rand() * 12);
-    const t = rand();
-    books.push({ x, w, h: 34 + Math.round(rand() * 34), fill: tones[t < 0.45 ? 0 : t < 0.8 ? 1 : 2], o: 0.25 + rand() * 0.35 });
-    x += w + (rand() < 0.15 ? 8 : 2);
-  }
-  return books;
-}
-
-/** 카드용: 왼쪽 아래에 넓은 책 5~8권만, 서점 색의 밝고 어두운 두 톤으로 조용하게 */
-function cardShelf(id: string): Book[] {
+/** 왼쪽 아래에 넓은 책 5~8권만, 서점 색의 밝고 어두운 두 톤으로 조용하게 (카드·상세 공통) */
+function shelf(id: string): Book[] {
   const rand = random(id);
   const count = 5 + Math.floor(rand() * 4);
   const books: Book[] = [];
@@ -42,14 +28,16 @@ function cardShelf(id: string): Book[] {
  *  decorative: 카드처럼 옆에 서점 이름이 이미 있으면 스크린 리더에서 숨긴다 */
 export function ShopArt({ shop, className, decorative }: { shop: Shop; className?: string; decorative?: boolean }) {
   const color = spineColor(shop.id);
-  const books = decorative ? cardShelf(shop.id) : fullShelf(shop.id);
+  // 넓은 띠(상세)는 viewBox를 넓혀 책 높이가 잘리지 않게 한다
+  const width = decorative ? 640 : 1600;
+  const books = shelf(shop.id);
   return (
-    <svg viewBox="0 0 640 80" preserveAspectRatio="xMinYMax slice" {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": `${shop.name}의 서가를 나타낸 그림` })} className={className}>
-      <rect width="640" height="80" fill={color} />
+    <svg viewBox={`0 0 ${width} 80`} preserveAspectRatio="xMinYMax slice" {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": `${shop.name}의 서가를 나타낸 그림` })} className={className}>
+      <rect width={width} height="80" fill={color} />
       {books.map((b) => (
         <rect key={b.x} x={b.x} y={76 - b.h} width={b.w} height={b.h} fill={b.fill} opacity={b.o} rx="1" />
       ))}
-      <rect y="76" width="640" height="4" fill="#2a1e16" opacity="0.35" />
+      <rect y="76" width={width} height="4" fill="#2a1e16" opacity="0.35" />
     </svg>
   );
 }

@@ -19,6 +19,10 @@ const pin = (color: string) =>
 
 function FlyTo({ shop, markers }: { shop?: Shop; markers: Map<string, L.Marker> }) {
   const map = useMap();
+  // 우크라이나 국기 접두어를 빼서 출처 표시를 조용하게
+  useEffect(() => {
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+  }, [map]);
   useEffect(() => {
     if (!shop) return;
     map.flyTo([shop.lat, shop.lng], 15, { duration: 0.6 });
