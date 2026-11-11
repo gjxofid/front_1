@@ -9,11 +9,20 @@ import { ADMIN_EMAIL, login } from "@/lib/data";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** 로그인 뒤 이동할 주소. 같은 사이트 안의 경로만 허용한다 (//evil.com, /\\evil.com 같은 우회 차단). */
+function safeNext(next: string) {
+  if (!next.startsWith("/") || /[\\\u0000-\u001f\u007f]/.test(next)) return "/me";
+  try {
+    const url = new URL(next, window.location.origin);
+    return url.origin === window.location.origin ? url.pathname + url.search + url.hash : "/me";
+  } catch {
+    return "/me";
+  }
+}
+
 export function LoginForm() {
   const router = useRouter();
   const next = useSearchParams().get("next") ?? "";
-  // 다른 사이트로 보내는 주소(//evil.com 등)는 막는다
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/me";
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
 
@@ -21,7 +30,7 @@ export function LoginForm() {
     e.preventDefault();
     if (!EMAIL.test(email.trim())) return setError("이메일 주소를 example@domain.com 형식으로 적어 주세요.");
     login(email);
-    router.push(safeNext);
+    router.push(safeNext(next));
   };
 
   return (

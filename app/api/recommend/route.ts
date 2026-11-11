@@ -8,7 +8,26 @@ const schema = z.object({
 });
 export type Recommendation = z.infer<typeof schema>;
 
+// shortcut: per-instance in-memory limit (resets on cold start, not shared across instances); move to a shared store (e.g. Redis) or Vercel BotID before production
+const WINDOW_MS = 60_000;
+const MAX_PER_WINDOW = 10;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 10_000) hits.clear(); // 메모리 폭주 방지
+  return recent.length > MAX_PER_WINDOW;
+}
+
 export async function POST(req: Request) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  if (rateLimited(ip)) {
+    return Response.json({ error: "요청이 너무 많아요. 1분 뒤에 다시 시도해 주세요." }, { status: 429 });
+  }
+
   // Vercel 배포에서는 OIDC 토큰으로도 인증된다
   if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL_OIDC_TOKEN) {
     return Response.json({ error: "NO_KEY" }, { status: 503 });
