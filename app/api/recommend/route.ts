@@ -11,20 +11,23 @@ export type Recommendation = z.infer<typeof schema>;
 // shortcut: per-instance in-memory limit (resets on cold start, not shared across instances); move to a shared store (e.g. Redis) or Vercel BotID before production
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 10;
+const MAX_GLOBAL_PER_WINDOW = 60; // IP를 바꿔 가며 보내도 전체 비용이 이 이상 늘지 않게
 const hits = new Map<string, number[]>();
 
-function rateLimited(ip: string) {
+function rateLimited(key: string, max: number) {
   const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  const recent = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length === 0) hits.delete(key);
+  if (!hits.has(key) && hits.size >= 10_000) return true; // 메모리 폭주 방지: 비우지 않고 새 키를 거절
   recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 10_000) hits.clear(); // 메모리 폭주 방지
-  return recent.length > MAX_PER_WINDOW;
+  hits.set(key, recent);
+  return recent.length > max;
 }
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  if (rateLimited(ip)) {
+  // x-forwarded-for의 첫 값은 요청자가 위조할 수 있다. x-real-ip는 Vercel이 직접 넣는 값이다.
+  const ip = req.headers.get("x-real-ip") ?? "unknown";
+  if (rateLimited("*", MAX_GLOBAL_PER_WINDOW) || rateLimited(ip, MAX_PER_WINDOW)) {
     return Response.json({ error: "요청이 너무 많아요. 1분 뒤에 다시 시도해 주세요." }, { status: 429 });
   }
 
