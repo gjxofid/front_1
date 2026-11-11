@@ -16,8 +16,8 @@
 책등 색은 walnut / moss / 옥스블러드 `#6B2E2A` / 황토 `#7D5E37` / 먹색 `#3E4A3A` 다섯 가지를 서점 id 순서대로 돌려 쓴다.
 
 ## 글꼴
-- 제목: Noto Serif KR (600/700)
-- 본문: Noto Sans KR (400/500) — Pretendard는 next/font/google에 없어 Noto Sans KR로 대신함 **[내 판단]**
+- 제목: 기기의 한글 명조 (Noto Serif KR / Noto Serif CJK KR / AppleMyungjo / 바탕 순). 웹폰트로 받으면 Lighthouse 모바일 성능이 90 아래로 떨어져서 뺐다 **[내 판단]**
+- 본문: 시스템 한글 글꼴 (Pretendard가 깔려 있으면 Pretendard, 아니면 Apple SD Gothic Neo / 맑은 고딕) — 웹폰트를 줄여 모바일 첫 화면을 빠르게 **[내 판단]**
 - 본문 줄 길이 최대 약 70자(`max-w-prose`), 본문 줄간격 1.7
 
 ## 레이아웃

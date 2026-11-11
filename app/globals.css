@@ -7,8 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans-kr), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-serif-kr), ui-serif, serif;
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  /* 웹폰트 없이 기기의 한글 명조를 쓴다: 한글 웹폰트는 수백 KB라 모바일 첫 화면이 2~3초 늦어진다 */
+  --font-heading: "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Batang", "바탕", ui-serif, serif;
   --color-paper: var(--background);
   --color-walnut: var(--walnut);
   --color-moss: var(--moss);

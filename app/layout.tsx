@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-const sans = Noto_Sans_KR({ variable: "--font-sans-kr", weight: ["400", "500", "700"], preload: false });
-const serif = Noto_Serif_KR({ variable: "--font-serif-kr", weight: ["600", "700"], preload: false });
 
 export const metadata: Metadata = {
   title: { default: "책방지도", template: "%s | 책방지도" },
@@ -15,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${sans.variable} ${serif.variable} antialiased`}>
+    <html lang="ko" className="antialiased">
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

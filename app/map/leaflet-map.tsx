@@ -11,10 +11,10 @@ import type { Shop } from "@/lib/data";
 const pin = (color: string) =>
   L.divIcon({
     className: "",
-    html: `<span style="display:block;width:18px;height:30px;background:${color};border:2px solid #f7f1e4;border-radius:3px 3px 0 0;box-shadow:0 1px 3px rgba(0,0,0,.4)"></span>`,
-    iconSize: [18, 30],
-    iconAnchor: [9, 30],
-    popupAnchor: [0, -28],
+    html: `<span style="display:block;width:24px;height:32px;background:${color};border:2px solid #f7f1e4;border-radius:3px 3px 0 0;box-shadow:0 1px 3px rgba(0,0,0,.4)"></span>`,
+    iconSize: [24, 32],
+    iconAnchor: [12, 32],
+    popupAnchor: [0, -30],
   });
 
 function FlyTo({ shop, markers }: { shop?: Shop; markers: Map<string, L.Marker> }) {

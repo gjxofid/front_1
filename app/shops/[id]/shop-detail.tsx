@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Bookmark, BookmarkCheck } from "lucide-react";
 import { ShopArt } from "@/components/shop-art";
@@ -17,8 +17,7 @@ const LeafletMap = dynamic(() => import("@/app/map/leaflet-map"), {
   loading: () => <p className="p-4 text-muted-foreground">지도를 불러오는 중이에요.</p>,
 });
 
-export function ShopDetail() {
-  const { id } = useParams<{ id: string }>();
+export function ShopDetail({ id }: { id: string }) {
   const router = useRouter();
   const db = useDB();
   const shop = getShop(id, db);
@@ -28,6 +27,7 @@ export function ShopDetail() {
     return (
       <div className="flex flex-col gap-4">
         <title>서점을 찾을 수 없어요 | 책방지도</title>
+        <meta name="robots" content="noindex" />
         <h1 className="text-3xl font-bold">서점을 찾을 수 없어요</h1>
         <p>주소가 바뀌었거나 목록에서 내려간 서점이에요.</p>
         <Link href="/shops" className="text-moss underline underline-offset-4">

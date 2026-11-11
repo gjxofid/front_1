@@ -24,6 +24,7 @@ export default async function ThemePage({ params }: PageProps<"/themes/[slug]">)
       </p>
       <h1 className="text-4xl font-bold">{theme.title}</h1>
       <p className="max-w-prose text-lg text-muted-foreground">{theme.description}</p>
+      <h2 className="sr-only">이 테마의 서점</h2>
       <ShopGrid ids={theme.shopIds} />
     </div>
   );

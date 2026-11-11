@@ -1,7 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { ShopGrid } from "@/components/shop-grid";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,11 +10,15 @@ import { useDB } from "@/lib/use-db";
 
 const SORTS = { name: "이름순", rating: "별점 높은 순", newest: "새로 실린 순" } as const;
 type Sort = keyof typeof SORTS;
+const noSubscribe = () => () => {};
 const selectClass = "h-11 w-full rounded-md border border-input bg-card px-3";
 
 export function ShopsBrowser() {
   const db = useDB();
-  const [q, setQ] = useState(useSearchParams().get("q") ?? "");
+  // 홈 검색창이 넘긴 ?q=. useSearchParams 대신 읽어서 목록 전체를 미리 HTML로 그릴 수 있게 한다 (레이아웃 밀림 방지)
+  const urlQ = useSyncExternalStore(noSubscribe, () => new URLSearchParams(location.search).get("q") ?? "", () => "");
+  const [typedQ, setQ] = useState<string | null>(null);
+  const q = typedQ ?? urlQ;
   const [district, setDistrict] = useState("");
   const [moods, setMoods] = useState<string[]>([]);
   const [cafeOnly, setCafeOnly] = useState(false);
@@ -108,9 +111,9 @@ export function ShopsBrowser() {
         </div>
       </form>
 
-      <p aria-live="polite" className="font-medium">
+      <h2 aria-live="polite" className="font-sans text-base font-medium text-foreground">
         서점 {shops.length}곳
-      </p>
+      </h2>
       {shops.length === 0 ? (
         <p className="text-muted-foreground">
           조건에 맞는 서점이 없어요. 분위기 선택을 줄이거나{" "}
