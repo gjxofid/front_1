@@ -28,7 +28,7 @@ export function BookPile() {
             className="book flex h-14 items-center justify-between gap-3 rounded-[3px] px-4 text-[#f7f1e4] shadow-[inset_0_-3px_0_rgb(0_0_0_/_0.18),inset_6px_0_0_rgb(255_255_255_/_0.08)]"
             style={{ backgroundColor: COLORS[i % COLORS.length] }}
           >
-            <span className="font-heading text-lg font-bold tracking-[-0.02em]">{shop.name}</span>
+            <span className="font-heading text-lg font-medium tracking-[-0.03em]">{shop.name}</span>
             <span className="text-sm opacity-90">
               {shop.district}
               {shop.hasCafe && ", 카페"}

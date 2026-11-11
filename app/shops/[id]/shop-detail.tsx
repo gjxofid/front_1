@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bookmark, BookmarkCheck } from "lucide-react";
 import { ShopArt } from "@/components/shop-art";
 import { Button } from "@/components/ui/button";
@@ -76,9 +76,9 @@ export function ShopDetail({ id }: { id: string }) {
       </header>
       <ShopArt shop={shop} className="h-20 w-full rounded-md sm:h-24" />
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_22rem]">
-        <div className="flex min-w-0 flex-col gap-10">
-          <section aria-labelledby="about-title" className="flex max-w-prose flex-col gap-3">
+      {/* 모바일 순서: 소개 → 방문 정보·지도 → 리뷰. 넓은 화면에서는 방문 정보가 오른쪽 열에 붙는다 */}
+      <div className="grid gap-10 lg:grid-cols-[1fr_22rem] lg:grid-rows-[auto_1fr]">
+          <section aria-labelledby="about-title" className="flex min-w-0 max-w-prose flex-col gap-3">
             <h2 id="about-title">서점 소개</h2>
             <p className="text-[17px]">{shop.description}</p>
             <p className="text-moss">
@@ -86,10 +86,8 @@ export function ShopDetail({ id }: { id: string }) {
               {shop.moodTags.map((t) => `#${t.replace(/ /g, "")}`).join(" ")}
             </p>
           </section>
-          <Reviews shopId={shop.id} />
-        </div>
 
-        <aside aria-label="방문 정보" className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
+        <aside aria-label="방문 정보" className="flex flex-col gap-4 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
           <dl className="grid grid-cols-[4.5rem_1fr] gap-y-2 rounded-md border border-border bg-card p-4">
             <dt className="text-muted-foreground">영업시간</dt>
             <dd>{shop.hours}</dd>
@@ -102,12 +100,38 @@ export function ShopDetail({ id }: { id: string }) {
             <h2 id="location-title" className="sr-only">
               위치
             </h2>
-            <div className="h-64 overflow-hidden rounded-md border border-border">
+            <MapWhenVisible>
               <LeafletMap shops={[shop]} initial={shop} onSelect={() => {}} />
-            </div>
+            </MapWhenVisible>
           </section>
         </aside>
+        <div className="min-w-0 lg:col-start-1">
+          <Reviews shopId={shop.id} />
+        </div>
       </div>
     </article>
+  );
+}
+
+/** 지도(외부 타일)는 화면 위쪽 60% 안으로 들어올 때 불러온다. 모바일 첫 화면을 느리게 만들지 않기 위해서다. */
+function MapWhenVisible({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setShow(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "0px 0px -40% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="h-64 overflow-hidden rounded-md border border-border bg-muted">
+      {show ? children : <p className="p-4 text-sm text-muted-foreground">지도를 불러오는 중이에요.</p>}
+    </div>
   );
 }

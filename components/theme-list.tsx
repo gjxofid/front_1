@@ -7,8 +7,8 @@ export function ThemeList() {
     <ul className="divide-y divide-border border-y border-border">
       {getThemes().map((t) => (
         <li key={t.slug}>
-          <Link href={`/themes/${t.slug}`} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-4 sm:px-2">
-            <span className="font-heading text-xl font-bold tracking-[-0.02em] text-walnut group-hover:underline group-hover:underline-offset-4">
+          <Link href={`/themes/${t.slug}`} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-4">
+            <span className="font-heading text-xl font-medium tracking-[-0.03em] text-walnut group-hover:underline group-hover:underline-offset-4">
               {t.title}
             </span>
             <span className="text-sm text-muted-foreground tabular-nums">{t.shopIds.length}곳</span>

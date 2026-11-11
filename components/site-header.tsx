@@ -28,7 +28,7 @@ export function SiteHeader() {
   return (
     <header className="relative border-b border-border">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" className="font-heading text-2xl font-bold text-walnut" onClick={() => setOpen(false)}>
+        <Link href="/" className="font-heading text-2xl font-medium text-walnut" onClick={() => setOpen(false)}>
           책방지도
         </Link>
         <button

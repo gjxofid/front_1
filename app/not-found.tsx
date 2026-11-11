@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="flex flex-col items-center gap-4 py-16 text-center">
-      <p className="font-heading text-7xl font-bold text-walnut" aria-hidden>
+      <p className="font-heading text-7xl font-medium text-walnut" aria-hidden>
         404
       </p>
       <h1>이 서가에는 그런 책이 없어요</h1>

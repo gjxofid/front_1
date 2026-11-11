@@ -2,16 +2,14 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { ShopGrid } from "@/components/shop-grid";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { getDistricts, getRating, getShops, MOOD_TAGS } from "@/lib/data";
 import { useDB } from "@/lib/use-db";
 
 const SORTS = { name: "이름순", rating: "별점 높은 순", newest: "새로 실린 순" } as const;
 type Sort = keyof typeof SORTS;
 const noSubscribe = () => () => {};
-const selectClass = "h-11 w-full rounded-md border border-input bg-card px-3";
+const selectClass = "h-11 min-w-0 flex-1 rounded-md border border-input bg-card px-3 sm:flex-none";
 
 export function ShopsBrowser() {
   const db = useDB();
@@ -50,45 +48,53 @@ export function ShopsBrowser() {
     setSort("name");
   };
 
+  const active = !!(q || district || moods.length || cafeOnly || sort !== "name");
+  const chip =
+    "relative shrink-0 cursor-pointer rounded-full border border-input px-3 py-1.5 text-sm hover:border-moss has-checked:border-moss has-checked:bg-moss has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-moss";
+
   return (
     <>
-      <form
-        role="search"
-        aria-label="서점 필터"
-        onSubmit={(e) => e.preventDefault()}
-        className="grid gap-4 rounded-md border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4"
-      >
-        <div className="flex flex-col gap-1.5 sm:col-span-2">
-          <Label htmlFor="q">검색어</Label>
-          <Input id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="이름, 동네, 분위기" className="h-11" />
+      <form role="search" aria-label="서점 필터" onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <label htmlFor="q" className="sr-only">
+            검색어
+          </label>
+          <Input id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="서점 이름, 동네, 분위기로 검색" className="h-11 bg-card sm:flex-1" />
+          <div className="flex gap-2">
+            <label htmlFor="district" className="sr-only">
+              지역
+            </label>
+            <select id="district" value={district} onChange={(e) => setDistrict(e.target.value)} className={selectClass}>
+              <option value="">전체 지역</option>
+              {getDistricts(db).map((d) => (
+                <option key={d}>{d}</option>
+              ))}
+            </select>
+            <label htmlFor="sort" className="sr-only">
+              정렬
+            </label>
+            <select id="sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={selectClass}>
+              {Object.entries(SORTS).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="district">지역</Label>
-          <select id="district" value={district} onChange={(e) => setDistrict(e.target.value)} className={selectClass}>
-            <option value="">전체 지역</option>
-            {getDistricts(db).map((d) => (
-              <option key={d}>{d}</option>
-            ))}
-          </select>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="sort">정렬</Label>
-          <select id="sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={selectClass}>
-            {Object.entries(SORTS).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </div>
-        <fieldset className="sm:col-span-2 lg:col-span-4">
-          <legend className="mb-2 text-sm font-medium">분위기 (모두 만족하는 곳만)</legend>
-          <div className="flex flex-wrap gap-2">
+        {/* min-w-0: fieldset은 기본으로 내용 폭만큼 늘어나 가로 스크롤을 만든다 */}
+        <fieldset className="min-w-0">
+          <legend className="sr-only">분위기와 카페 여부 (고른 조건을 모두 만족하는 곳만)</legend>
+          {/* 모바일에서는 한 줄로 두고 옆으로 밀어 본다 */}
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+            {/* 예/아니오 조건이라 분위기 칩과 달리 체크 상자를 그대로 보여 준다 */}
+            <label className={`${chip} flex items-center gap-1.5`}>
+              <input type="checkbox" className="size-4 accent-moss" checked={cafeOnly} onChange={(e) => setCafeOnly(e.target.checked)} aria-label="카페가 있는 곳만" />
+              카페 있음
+            </label>
+            <span aria-hidden className="mx-1 w-px shrink-0 self-stretch bg-border" />
             {MOOD_TAGS.map((m) => (
-              <label
-                key={m}
-                className="cursor-pointer rounded-full border border-input px-3 py-1.5 text-sm has-checked:border-moss has-checked:bg-moss has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-moss"
-              >
+              <label key={m} className={chip}>
                 <input
                   type="checkbox"
                   className="sr-only"
@@ -100,20 +106,18 @@ export function ShopsBrowser() {
             ))}
           </div>
         </fieldset>
-        <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2 lg:col-span-4">
-          <label className="flex items-center gap-2">
-            <input type="checkbox" className="size-5 accent-moss" checked={cafeOnly} onChange={(e) => setCafeOnly(e.target.checked)} />
-            카페가 있는 곳만
-          </label>
-          <Button type="button" variant="outline" className="h-10" onClick={reset}>
-            필터 초기화
-          </Button>
-        </div>
       </form>
 
-      <h2 aria-live="polite" className="font-sans text-base font-medium text-foreground">
-        서점 {shops.length}곳
-      </h2>
+      <div className="flex items-baseline justify-between gap-4 border-b border-border pb-2">
+        <h2 aria-live="polite" className="font-sans text-base font-medium tracking-normal text-foreground">
+          서점 {shops.length}곳
+        </h2>
+        {active && (
+          <button type="button" onClick={reset} className="text-sm text-moss underline underline-offset-4">
+            필터 초기화
+          </button>
+        )}
+      </div>
       {shops.length === 0 ? (
         <p className="text-muted-foreground">
           조건에 맞는 서점이 없어요. 분위기 선택을 줄이거나{" "}

@@ -9,7 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
   /* 웹폰트 없이 기기의 한글 명조를 쓴다: 한글 웹폰트는 수백 KB라 모바일 첫 화면이 2~3초 늦어진다 */
-  --font-heading: "Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", "Batang", "바탕", ui-serif, serif;
+  --font-heading: "Noto Serif KR", "Noto Serif CJK KR", Georgia, "AppleMyungjo", "Batang", "바탕", ui-serif, serif;
   --color-paper: var(--background);
   --color-walnut: var(--walnut);
   --color-moss: var(--moss);
@@ -107,10 +107,11 @@
     font-family: var(--font-heading);
     color: var(--walnut);
     text-wrap: balance;
-    letter-spacing: -0.02em; /* 명조 한글은 기본 자간이 넓어 보인다 */
-    font-weight: 700;
+    letter-spacing: -0.03em; /* 명조 한글은 글자 상자가 넓어 자간이 성겨 보인다 */
+    /* 500: 굵은 체가 없는 시스템 명조(AppleMyungjo 등)에서 가짜 굵게가 생기지 않는 굵기 */
+    font-weight: 500;
   }
-  h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: 1.2; letter-spacing: -0.035em; }
+  h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem); line-height: 1.2; letter-spacing: -0.04em; }
   h2 { font-size: 1.5rem; line-height: 1.35; }
   h3 { font-size: 1.25rem; line-height: 1.4; }
   :focus-visible {
@@ -124,15 +125,19 @@
 }
 
 /* Leaflet: 사이트 색에 맞추고, 다크 모드에서는 지도를 어둡게 눌러 눈부심을 줄인다.
-   leaflet.css가 나중에 로드되므로 .leaflet-container로 우선순위를 올린다 */
-.leaflet-container { font: inherit; background: var(--muted); }
-.leaflet-container a { color: var(--moss); }
-.leaflet-container .leaflet-popup-content-wrapper,
-.leaflet-container .leaflet-popup-tip { background: var(--card); color: var(--card-foreground); box-shadow: 0 2px 8px rgb(42 30 22 / 0.25); }
-.leaflet-container .leaflet-popup-content { margin: 12px 16px; line-height: 1.6; }
-.leaflet-container .leaflet-popup-close-button { color: var(--muted-foreground); }
-.leaflet-container .leaflet-control-attribution { background: color-mix(in oklab, var(--card) 85%, transparent); color: var(--muted-foreground); }
-.leaflet-container .leaflet-bar a { background: var(--card); color: var(--foreground); border-color: var(--border); }
+   leaflet.css가 나중에 로드되므로 html을 붙여 우선순위를 올린다 */
+html .leaflet-container { font: inherit; background: var(--muted); }
+html .leaflet-container a { color: var(--moss); }
+html .leaflet-container .leaflet-popup-content-wrapper,
+html .leaflet-container .leaflet-popup-tip { background: var(--card); color: var(--card-foreground); box-shadow: 0 2px 8px rgb(42 30 22 / 0.25); }
+html .leaflet-container .leaflet-popup-content { margin: 12px 16px; line-height: 1.6; }
+html .leaflet-container .leaflet-popup-close-button { color: var(--muted-foreground); }
+html .leaflet-container .leaflet-control-attribution { background: color-mix(in oklab, var(--background) 80%, transparent); color: var(--muted-foreground); }
+html .leaflet-container .leaflet-control-attribution a { color: var(--muted-foreground); }
+html .leaflet-container .leaflet-bar { border-color: var(--border); }
+html .leaflet-container .leaflet-bar a,
+html .leaflet-container .leaflet-bar a:hover,
+html .leaflet-container .leaflet-bar a:focus { background-color: var(--card); color: var(--foreground); border-bottom-color: var(--border); }
 @media (prefers-color-scheme: dark) {
   .leaflet-tile-pane { filter: brightness(0.72) saturate(0.6) contrast(1.05); }
 }
