@@ -17,8 +17,11 @@ const hits = new Map<string, number[]>();
 function rateLimited(key: string, max: number) {
   const now = Date.now();
   const recent = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (recent.length === 0) hits.delete(key);
-  if (!hits.has(key) && hits.size >= 10_000) return true; // 메모리 폭주 방지: 비우지 않고 새 키를 거절
+  if (key !== "*" && !hits.has(key) && hits.size >= 10_000) {
+    // 메모리 폭주 방지: 1분이 지난 기록부터 지우고, 그래도 가득 차면 새 IP를 거절
+    for (const [k, ts] of hits) if (now - ts[ts.length - 1] >= WINDOW_MS) hits.delete(k);
+    if (hits.size >= 10_000) return true;
+  }
   recent.push(now);
   hits.set(key, recent);
   return recent.length > max;
@@ -27,7 +30,7 @@ function rateLimited(key: string, max: number) {
 export async function POST(req: Request) {
   // x-forwarded-for의 첫 값은 요청자가 위조할 수 있다. x-real-ip는 Vercel이 직접 넣는 값이다.
   const ip = req.headers.get("x-real-ip") ?? "unknown";
-  if (rateLimited("*", MAX_GLOBAL_PER_WINDOW) || rateLimited(ip, MAX_PER_WINDOW)) {
+  if (rateLimited(ip, MAX_PER_WINDOW)) {
     return Response.json({ error: "요청이 너무 많아요. 1분 뒤에 다시 시도해 주세요." }, { status: 429 });
   }
 
@@ -45,6 +48,11 @@ export async function POST(req: Request) {
   // shortcut: 프롬프트에는 예시 서점만 들어간다 (관리자가 브라우저에서 추가한 서점은 Supabase 연결 뒤 포함)
   const shops = getShops();
   const shopList = shops.map((s) => `${s.id} | ${s.name} | ${s.district} | ${s.moodTags.join(", ")} | ${s.description}`).join("\n");
+
+  // 전체 한도는 IP 한도를 통과해 실제로 모델에 보내는 요청만 센다
+  if (rateLimited("*", MAX_GLOBAL_PER_WINDOW)) {
+    return Response.json({ error: "지금 요청이 몰려 있어요. 1분 뒤에 다시 시도해 주세요." }, { status: 429 });
+  }
 
   try {
     const { output } = await generateText({
